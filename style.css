@@ -124,15 +124,16 @@ section.allElems {
   
 }
 
-.elem {
-  background-color: var(--tri1);
-  border-radius: 20px;
-  height: 400px;
-  width: 300px;
-  overflow: hidden;
-  position: relative;
-  transition: all ease 0.3s;
-  cursor: pointer;
+.elem{
+    background-color: var(--tri1);
+    border-radius: 20px;
+    height: 400px;
+    width: 300px;
+    overflow: hidden;
+    position: relative;
+    transition: all .3s ease;
+    cursor: pointer;
+    z-index: 1;
 }
 
 .elem::before{
@@ -141,54 +142,39 @@ section.allElems {
     inset: 0;
     background: linear-gradient(
         to top,
-        rgba(0,0,0,0.85) 0%,
-        rgba(0,0,0,0.45) 35%,
+        rgba(0,0,0,.85) 0%,
+        rgba(0,0,0,.45) 35%,
         rgba(0,0,0,0) 70%
     );
     border-radius: 20px;
     z-index: 1;
+    pointer-events: none;
 }
 
-
-.elem:hover {
-  transform: translateY(-10px);
-}
-
-.elem img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 20px;
-  transition:.5s;
+.elem img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: .5s;
 }
 
 .elem:hover img{
-    transform:scale(1.08);
-    filter:brightness(.75);
+    transform: scale(1.08);
+    filter: brightness(.75);
 }
 
-/* .elem h2 {
-  position: absolute;
-  font-weight: 100px;
-  font-size: 36px;
-  bottom: 4%;
-  right: 5%;
-  color: var(--tri3);
-
-  
-} */
-
 .elem h2{
-    position:absolute;
-    left:20px;
-    bottom:20px;
-    font-family:medium;
-    font-weight:400;
-    color:#fff;
-    z-index:2;
-    line-height:1.1;
-    font-size:34px;
-    letter-spacing:.5px;
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    font-family: medium;
+    font-weight: 400;
+    color: #fff;
+    z-index: 2;
+    line-height: 1.1;
+    font-size: 34px;
+    letter-spacing: .5px;
 }
 
 
@@ -196,13 +182,16 @@ section.allElems {
   scale: 0.97;
 }
 
-.fullElem {
-  height: 100%;
-  width: 100%;
-  background-color: var(--pri);
-  padding: 40px;
-  display: none;
-  position:absolute;
+.fullElem{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--pri);
+    padding: 40px;
+    display: none;
+    z-index: 9999;
+    overflow-y: auto;
 }
 
 .back {
@@ -436,6 +425,3 @@ section.allElems {
   
 
 }
-
-
-
