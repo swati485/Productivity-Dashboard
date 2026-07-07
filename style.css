@@ -73,7 +73,7 @@ body {
     border-radius: 15px;
     background:
       linear-gradient(black) padding-box,
-      conic-gradient(from var(--rotate), black, rgb(190, 201, 246), black) border-box;
+      conic-gradient(from var(--rotate), black, rgb(178, 182, 195), black) border-box;
     border:5px solid rgba(255, 255, 255, 0);
     animation: borderAnimate 3s;
     animation-iteration-count: infinite;
@@ -106,7 +106,7 @@ body {
 nav {
   height: 60px;
   width: 100%;
-  background-color: var(--tri1);
+  background-color: var(--tri);
   position: fixed;
 }
 
@@ -126,7 +126,6 @@ section.allElems {
 
 .elem {
   background-color: var(--tri1);
-   
   border-radius: 20px;
   height: 400px;
   width: 300px;
@@ -134,9 +133,23 @@ section.allElems {
   position: relative;
   transition: all ease 0.3s;
   cursor: pointer;
-  
-  
 }
+
+.elem::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85) 0%,
+        rgba(0,0,0,0.45) 35%,
+        rgba(0,0,0,0) 70%
+    );
+    border-radius: 20px;
+    z-index: 1;
+}
+
+
 .elem:hover {
   transform: translateY(-10px);
 }
@@ -146,15 +159,38 @@ section.allElems {
   width: 100%;
   object-fit: cover;
   border-radius: 20px;
+  transition:.5s;
 }
 
-.elem h2 {
+.elem:hover img{
+    transform:scale(1.08);
+    filter:brightness(.75);
+}
+
+/* .elem h2 {
   position: absolute;
   font-weight: 100px;
   font-size: 36px;
   bottom: 4%;
   right: 5%;
+  color: var(--tri3);
+
+  
+} */
+
+.elem h2{
+    position:absolute;
+    left:20px;
+    bottom:20px;
+    font-family:medium;
+    font-weight:400;
+    color:#fff;
+    z-index:2;
+    line-height:1.1;
+    font-size:34px;
+    letter-spacing:.5px;
 }
+
 
 .elem:active {
   scale: 0.97;
@@ -186,8 +222,9 @@ section.allElems {
 }
 
 .todo-list-fullpage h2{
-  font-family: bold;
-  font-size: 40px;
+  /* font-family: bold; */
+  font-size: 50px;
+  color: var(--tri2);
 
 }
 
@@ -296,7 +333,7 @@ section.allElems {
 .task h5{
   font-family: thin;
   font-size: 30px;
-  color: var(--tri3);
+  color: var(--tri);
   display: flex;
   align-items: flex-start;
   gap:10px;
@@ -319,13 +356,14 @@ section.allElems {
 }
 
 .task button{
-    background-color: var(--tri1);
+  background-color: var(--tri1);
   border: none;
   border-radius: 10px;
   padding: 15px 20px;
   font-size: 25px;
-  font-weight: 500;
+  font-weight: 900;
   cursor: pointer;
+  
 }
 
 .mark-imp{
@@ -347,13 +385,13 @@ section.allElems {
   padding: 10px;
 }
 
-.daily-planner-fullpage{
+/* .daily-planner-fullpage{
   display: block;
-}
+} */
 
 .daily-planner-fullpage h2{
   font-size: 70px;
-  color: #F0F5F9;
+  color:var(--tri2);
 }
 
 .daily-planner-fullpage .day-planner{
@@ -383,6 +421,7 @@ section.allElems {
   top: 10%;
   left:1%;
   font-size: 18px;
+  color: var(--tri3);
 }
 
 .day-planner .day-planner-time input{

@@ -2,87 +2,145 @@ function openFeature() {
     var allElems = document.querySelectorAll(".elem");
     var fullElemPage = document.querySelectorAll(".fullElem");
     var fullElemPageBack = document.querySelectorAll(".fullElem .back");
-
-    allElems.forEach(function(elem){
-        elem.addEventListener('click',function(){
-            fullElemPage[elem.id].style.display = 'block';
-
-        })
-
-    })
-
-    fullElemPageBack.forEach(function(back){
-        back.addEventListener('click',function(){
-            fullElemPage[back.id].style.display = 'none';
-        })
-    }) 
-}  
-// openFeature();
-
-function todoList(){
     
-    var currentTask=[]
-    if(localStorage.getItem('currentTask')){
-        currentTask=JSON.parse(localStorage.getItem('currentTask'))
+     // Restore the page that was open before refresh
+    const currentPage = localStorage.getItem("currentPage");
+    if (currentPage !== null) {
+        fullElemPage[currentPage].style.display = "block";
     }
-    else{
-        console.log('task list is empty');
+    
+    //open page
+    allElems.forEach(function (elem) {
+        elem.addEventListener("click", function () {
+
+            // Hide all pages first
+            fullElemPage.forEach(function (page) {
+                page.style.display = "none";
+            });
+
+            // Show selected page
+            fullElemPage[elem.id].style.display = "block";
+
+            // Save current page
+            localStorage.setItem("currentPage", elem.id);
+        });
+
+    });
+
+
+    //close page
+    fullElemPageBack.forEach(function (back) {
+        back.addEventListener('click', function () {
+            fullElemPage[back.id].style.display = 'none';
+            
+            // Remove saved page
+            localStorage.removeItem("currentPage");
+       
+        });
+    });
+}
+
+openFeature();
+
+function todoList() {
+
+    var currentTask = []
+    if (localStorage.getItem('currentTask')) {
+        currentTask = JSON.parse(localStorage.getItem('currentTask'))
+    }
+    else {
+        console.log('Task list is empty');
     }
 
 
-    function renderTask(){
+    function renderTask() {
 
-        var allTask=document.querySelector('.allTask');
+        var allTask = document.querySelector('.allTask');
 
-        var sum=''
+        let sum = ''
 
-        currentTask.forEach(function(elem,idx){
-            sum = sum +`<div class="task">
+        currentTask.forEach(function (elem, idx) {
+            sum = sum + `<div class="task">
                 <h5>${elem.task} <span class=${elem.imp}>imp</span> </h5>
                 <button id=${idx}>Mark as Completed</button>
                 </div>`
-            
+
         })
-        allTask.innerHTML=sum;
 
-        localStorage.setItem('currentTask',JSON.stringify(currentTask))
+        allTask.innerHTML = sum;
 
-        document.querySelectorAll('.task button').forEach(function(btn){
-            btn.addEventListener('click',function(){
-                currentTask.splice(btn.id,1)
-                renderTask()  
+        localStorage.setItem('currentTask', JSON.stringify(currentTask))
+
+        document.querySelectorAll('.task button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                currentTask.splice(btn.id, 1)
+                renderTask()
             })
         })
     }
 
     renderTask();
 
-    let form=document.querySelector('.addTask form');
-    let taskInput=document.querySelector('.addTask form #task-input');
-    let taskDetailsInput=document.querySelector('.addTask form textarea');
-    let taskCheckbox=document.querySelector('.addTask form #check');
+    let form = document.querySelector('.addTask form');
+    let taskInput = document.querySelector('.addTask form #task-input');
+    let taskDetailsInput = document.querySelector('.addTask form textarea');
+    let taskCheckbox = document.querySelector('.addTask form #check');
 
-    form.addEventListener('submit',function(e){
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
         currentTask.push(
             {
-                task:taskInput.value,
-                details:taskDetailsInput.value,
-                imp:taskCheckbox.checked
+                task: taskInput.value,
+                details: taskDetailsInput.value,
+                imp: taskCheckbox.checked
             }
         )
-        
+
         renderTask()
-         
-        taskCheckbox.checked=false;
-        taskInput.value='';
-        taskDetailsInput.value='';
+
+        taskCheckbox.checked = false;
+        taskInput.value = '';
+        taskDetailsInput.value = '';
     })
 
 
 }
-// todoList() 
 
+todoList() 
+
+function dailyPlanner(){
+    var dayPlanner=document.querySelector('.day-planner')
+
+    var dayPlanData=JSON.parse(localStorage.getItem('dayPlanData'))||{}
+
+    var hours = Array.from({ length: 18 }, (_, idx) => `${6 + idx}:00-${7 + idx}:00`)
+
+    var wholeDaySum = ''
+    hours.forEach(function (elem,idx) {
+        var savedData = dayPlanData[idx] || ''
+        wholeDaySum = wholeDaySum + ` <div class="day-planner-time">
+                    <p>${elem}</p>
+                    <input id=${idx} type="text" placeholder="..." value=${savedData}>
+                    </div>`
+
+    })
+    
+    dayPlanner.innerHTML = wholeDaySum
+
+    var dayPlannerInput=document.querySelectorAll('.day-planner input')
+
+    dayPlannerInput.forEach(function(elem){
+        elem.addEventListener('input',function(){
+            dayPlanData[elem.id] = elem.value
+            localStorage.setItem('dayPlanData',JSON.stringify(dayPlanData))
+
+
+        })
+
+    })
+}
+
+dailyPlanner()
 
 
 
