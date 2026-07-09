@@ -1,85 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productivity Dashboard</title>
     <link rel="stylesheet" href="style.css">
-</head> 
+</head>
+
 <body>
     <div id="main">
-       <section class="allElems">
+        <section class="allElems">
             <div class="todo elem" id="0">
-                <img src="https://plus.unsplash.com/premium_vector-1726872771618-6a8d95beb0f0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D" alt="">
+                <img src="https://plus.unsplash.com/premium_vector-1726872771618-6a8d95beb0f0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D"
+                    alt="">
                 <h2>To Do List</h2>
             </div>
             <div class="daily elem" id="1">
-                <img src="https://images.unsplash.com/photo-1605106702842-01a887a31122?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D" alt="">
+                <img src="https://images.unsplash.com/photo-1605106702842-01a887a31122?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D"
+                    alt="">
                 <h2>Daily Planner</h2>
             </div>
             <div class="moti elem" id="2">
-                <img src="https://plus.unsplash.com/premium_vector-1726490463160-2356342ef96d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D" alt="">
+                <img src="https://plus.unsplash.com/premium_vector-1726490463160-2356342ef96d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D"
+                    alt="">
                 <h2>Motivation</h2>
             </div>
             <div class="pomo elem" id="3">
-                <img src="https://plus.unsplash.com/premium_vector-1689096936624-55ef866cba86?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D" alt="">
+                <img src="https://plus.unsplash.com/premium_vector-1689096936624-55ef866cba86?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzF8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D"
+                    alt="">
                 <h2>Pomodoro Timer</h2>
             </div>
             <div class="goals elem" id="4">
-                <img src="https://plus.unsplash.com/premium_vector-1727025139852-4b4a432f2888?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D" alt="">
+                <img src="https://plus.unsplash.com/premium_vector-1727025139852-4b4a432f2888?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGdlb21ldHJpYyUyMHBhdHRlcm58ZW58MHx8MHx8fDA%3D"
+                    alt="">
                 <h2>Daily Goals</h2>
             </div>
 
-       </section>
+        </section>
 
-       <section class="fullElem todo-list-fullpage"> 
-        <button class="back" id="0">Close</button> 
-        <h2>Your Personalised Task List</h2>  
-        <div class="todo-container">
-            <div class="addTask">
-                <form action="" class="addTaskForm">
-                    <input type="text" name="task" id="task-input" placeholder="Add a task" >
-                    <textarea name="desc" id="desc" cols="30" rows="10" placeholder="Add a description"></textarea>
+        <section class="fullElem todo-list-fullpage">
+            <button class="back" id="0">Close</button>
+            <h2>Your Personalised Task List</h2>
+            <div class="todo-container">
+                <div class="addTask">
+                    <form action="" class="addTaskForm">
+                        <input type="text" name="task" id="task-input" placeholder="Add a task">
+                        <textarea name="desc" id="desc" cols="30" rows="10" placeholder="Add a description"></textarea>
 
-                    <div class="mark-imp">
-                        <input type="checkbox" name="checkbox" id="check">
-                        <label for="check">Mark as Important!</label>
-                    </div>
+                        <div class="mark-imp">
+                            <input type="checkbox" name="checkbox" id="check">
+                            <label for="check">Mark as Important!</label>
+                        </div>
 
-                    <button type="submit" id="addTaskBtn">Add Task</button>
-                </form>
+                        <button type="submit" id="addTaskBtn">Add Task</button>
+                    </form>
+                </div>
+                <div class="allTask">
+
+                </div>
             </div>
-            <div class="allTask">
 
+        </section>
+
+        <section class="fullElem daily-planner-fullpage">
+            <button class="back" id="1">Close</button>
+            <h2>Plan Your Day To Be More Productive</h2>
+            <div class="day-planner">
             </div>
-        </div>
+        </section>
 
-       </section>
-
-       <section class="fullElem daily-planner-fullpage"> 
-        <button class="back" id="1">Close</button> 
-        <h2>Plan Your Day To Be More Productive</h2>  
-        <div class="day-planner">   
-           
-        </div>
-
-       </section>
-
-       <section class="fullElem motivational-fullpage"> 
+        <!-- <section class="fullElem motivational-fullpage"> 
         <button class="back" id="2">Close</button> 
-        <h2>Motivation Quote</h2>  
-       </section>
+        <div class="motivation-container">
+            <div class="motivation-wrapper">
+                <div class="motivation-1">
+                    <h2>Quote of the Day</h2>
+                </div>
+                <div class="motivation-2">
+                    <h1>Lorem ipsum dolor sit amet consectetur 
+                    </h1>
+                </div>
+                 <div class="motivation-3">
+                    <h2>hdsud</h2>
+                </div>
+            </div>
 
-       <section class="fullElem pomodoro-fullpage"> 
-        <button class="back" id="3">Close</button> 
-        <h2>Pomodoro Timer</h2>  
-       </section>
+        </div>  
+       </section> -->
 
-       <section class="fullElem daily-goals-fullpage"> 
-        <button class="back" id="4">Close</button> 
-        <h2>Daily Goals</h2>  
-       </section>
+        <section class="fullElem motivational-fullpage">
+            <button class="back" id="2">Close</button>
+
+            <div class="motivation-container">
+                <img src="./icons8-quote-100.png" alt="">
+                <div class="motivation-1">
+                    <h2>Quote of the Day</h2>
+                </div>
+
+                <div class="motivation-2">
+                    <h1></h1>
+                </div>
+
+                <div class="motivation-3">
+                    <h2></h2>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="fullElem pomodoro-fullpage">
+            <button class="back" id="3">Close</button>
+            <h2>Pomodoro Timer</h2>
+        </section>
+
+        <section class="fullElem daily-goals-fullpage">
+            <button class="back" id="4">Close</button>
+            <h2>Daily Goals</h2>
+        </section>
     </div>
     <script src="main.js"></script>
 </body>
+
 </html>

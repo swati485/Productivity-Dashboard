@@ -79,7 +79,8 @@ body {
     animation-iteration-count: infinite;
     animation-timing-function: linear;
     animation-play-state: paused;
-    box-shadow: 0 0 0px rgb(218, 223, 232)  ;
+    box-shadow: 0 0 0px rgb(39, 41, 44)  ;
+    /* box-shadow: 0 0 0px rgb(218, 223, 232)  ; */
     border-width: 0px;
     color: whitesmoke;
     text-shadow: 0 0 0px rgb(232, 236, 246);
@@ -90,8 +91,9 @@ body {
 .elem:hover{
   animation-play-state: running;
   border-width: 5px;
-  box-shadow: 0 0 60px rgb(218, 223, 232)  ;
-  color: rgb(180, 193, 227);
+  box-shadow: 0 0 60px rgb(0, 0, 0)  ;
+  /* box-shadow: 0 0 60px rgb(218, 223, 232)  ; */
+  color: rgb(12, 13, 14);
   text-shadow: 0 0 10px rgb(190, 198, 222);
 
 }
@@ -422,6 +424,84 @@ section.allElems {
   font-size: 32px;
   padding-top: 34px;
   outline: none;
-  
-
 }
+
+.motivational-fullpage{
+    .motivation-container{
+    width: 80%;
+    max-width: 1200px;
+    background: var(--tri1);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 0 90px rgb(0, 0, 0);
+
+
+    transform: translateY(40px);   /* Move down by 40px */
+}
+}
+
+.motivation-container{
+    width: 80%;
+    max-width: 1200px;
+    background: var(--tri1);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(240,245,249,.15);
+
+    margin: auto; /* Extra horizontal & vertical centering */
+}
+
+.motivation-container img{
+    position: absolute;
+    right: 60px;
+    bottom: 40px;
+    width: 320px;      /* Adjust size */
+    height: auto;
+    opacity: 0.2;     /* Light watermark */
+    transform: scaleX(-1) rotate(180deg);
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.motivation-1,
+.motivation-2,
+.motivation-3{
+    position: relative;
+    z-index: 2;
+}
+
+.motivation-1{
+    background: var(--sec);
+    padding: 18px 25px;
+}
+
+.motivation-1 h2{
+    font-size: 35px;
+    color: var(--tri3);
+}
+
+.motivation-2{
+    padding: 40px;
+}
+
+.motivation-2 h1{
+    font-size: 60px;
+    line-height: 1.25;
+    color: var(--tri3);
+    font-weight: 400;
+    overflow-wrap: break-word;
+}
+
+.motivation-3{
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 40px 35px;
+}
+
+.motivation-3 h2{
+    font-size: 40px;
+    color: var(--tri3);
+    font-family: MregularY thin;
+}
+

@@ -21,6 +21,11 @@ function openFeature() {
             // Show selected page
             fullElemPage[elem.id].style.display = "block";
 
+            // If Motivation page is opened, fetch a new quote
+            if (elem.id === "2") {
+                fetchQuote();
+            }
+
             // Save current page
             localStorage.setItem("currentPage", elem.id);
         });
@@ -143,6 +148,35 @@ function dailyPlanner(){
 dailyPlanner()
 
 
+function motivationalQuoteContent(){
+    const motivationQuote = document.querySelector(".motivation-2 h1");
+    const motivationAuthor = document.querySelector(".motivation-3 h2");
+
+    async function fetchQuote() {
+        try {
+            const response = await fetch("https://dummyjson.com/quotes/random");
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch quote");
+            }
+
+            const data = await response.json();
+
+            motivationQuote.innerHTML = data.quote;
+            motivationAuthor.innerHTML = `&mdash; ${data.author}`;
+
+        } catch (error) {
+            console.error(error);
+
+            motivationQuote.innerHTML = "Unable to load quote.";
+            motivationAuthor.innerHTML = "";
+        }
+    }
+
+    fetchQuote();
+}
+
+motivationalQuoteContent()
 
 
 
