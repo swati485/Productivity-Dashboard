@@ -179,4 +179,62 @@ function motivationalQuoteContent(){
 motivationalQuoteContent()
 
 
+let timer = document.querySelector('.pomo-timer h1');
 
+let startBtn = document.querySelector('.pomo-timer .start-timer');
+let pauseBtn = document.querySelector('.pomo-timer .pause-timer');
+let resetBtn = document.querySelector('.pomo-timer .reset-timer');
+
+let timerInterval = null;
+let totalSec = 25 * 60;
+
+// Update timer display
+function updateTimer() {
+    let min = Math.floor(totalSec / 60);
+    let sec = totalSec % 60;
+
+    timer.innerHTML = `${min}:${sec.toString().padStart(2, '0')}`;
+}
+
+// Start timer
+function startTimer() {
+
+    // Prevent multiple intervals
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+
+        if (totalSec <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            return;
+        }
+
+        totalSec--;
+        updateTimer();
+
+    }, 1000);
+}
+
+// Pause timer
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+// Reset timer
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    totalSec = 25 * 60;
+    updateTimer();
+}
+
+// Show initial time
+updateTimer();
+
+// Button events
+startBtn.addEventListener('click', startTimer);
+pauseBtn.addEventListener('click', pauseTimer);
+resetBtn.addEventListener('click', resetTimer);

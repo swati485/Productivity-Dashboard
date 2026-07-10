@@ -505,3 +505,44 @@ section.allElems {
     font-family: MregularY thin;
 }
 
+.pomodoro-fullpage{
+  display: block;
+  position: relative;
+}
+
+.pomodoro-fullpage h2{
+  font-size:70px;
+  letter-spacing: 2px;
+  color: var(--tri3);
+}
+
+.pomodoro-fullpage .pomo-timer{
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+}
+
+.pomo-timer h1{
+  font-size: 120px;
+  color: var(--tri3);
+}
+
+.pomo-timer button{
+  background-color: var(--tri1);
+  padding: 15px 30px;
+  font-size: 20px;
+  margin: 50px 10px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 6px 6px 6px black;
+  transition: all ease 0.2s;
+  font-weight: 1000;
+  color: var(--tri3);
+  letter-spacing: 2px;
+}
+
+.pomo-timer button:active{
+  box-shadow: 0px 0px 0px black;
+}
